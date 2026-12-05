@@ -25,3 +25,12 @@
 @media(max-width:340px){.sitehead{grid-template-columns:minmax(0,1fr) auto}.sitehead .headplay{grid-column:1/-1}.sitehead .languages{justify-self:end}.sitehead nav{grid-row:3}.hero-art{min-height:210px}}
 
 .footerLinks118 .tiktok123{border-color:#79dcd8;color:#f5ffff}
+
+/* Beta 154.1: original website around the already-tested game. */
+.playWebsite154{background:linear-gradient(180deg,#30234cbd,#30234ce8),url('assets/hub.svg') center/cover fixed}
+.playPanel154{margin:14px 0 24px;padding:0;background:#302751;overflow:hidden;scroll-margin-top:8px}
+.playBar154{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:linear-gradient(110deg,#5a306d,#3a2456);border-bottom:1px solid #dcb0dd66;font-size:13px}
+.playBar154 strong{color:var(--gold);white-space:nowrap}.playBar154 small{color:#e5caed;font-weight:500;margin-left:5px}.playDot154{display:inline-block;width:8px;height:8px;border-radius:50%;background:#dfbf79;margin-right:8px}.playBar154>div{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}.playBar154 button{border:1px solid #e5b7f4;background:#51346e;color:#fff4ff;border-radius:8px;padding:5px 10px;font-weight:700}.playBar154 a:hover{text-decoration:underline}
+#gameFrame154{display:block;width:100%;height:clamp(620px,calc(100dvh - 155px),850px);border:0;background:#302751}#gameFrame154:fullscreen{width:100%;height:100%;max-height:none}
+@media(max-width:700px){.playPanel154{border-width:8px;margin:9px 0 18px}.playBar154{padding:5px 7px;font-size:11px}.playBar154>div{gap:6px}.playBar154 small{display:none}.playDot154{display:none}#gameFrame154{height:max(560px,calc(100dvh - 100px))}}
+@media(orientation:landscape) and (max-height:600px){#gameFrame154{height:100dvh}.playPanel154{border-width:8px}.playBar154{padding:4px 8px}}
