@@ -2,7 +2,7 @@
   "name": "FluffyVerse",
   "short_name": "FluffyVerse",
   "id": "./",
-  "start_url": "./index.html",
+  "start_url": "./game.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#302751",

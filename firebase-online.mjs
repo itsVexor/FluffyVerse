@@ -94,5 +94,27 @@ async function initialize(){
  instance.publishCreative110=async(key,v)=>{const uid=galleryOwner151();await db.set(db.ref(database,'creative151/'+key),{...envelope151(uid,key,v),at:db.serverTimestamp()});if(galleryOwner151()!==uid)throw Error('account-changed')};
  instance.removeCreative110=async(key)=>{const uid=owner();if(!instance.sparkPublicGallery||!['movies','looks'].some(k=>slot151(uid,k)===key))throw Error('invalid-slot');await db.remove(db.ref(database,'creative151/'+key));if(owner()!==uid)throw Error('account-changed')};
 
+ // Friend-only direct messages: bounded reads, authenticated sender, atomic rate marker.
+ const dmParts155=(key,target)=>{const uid=owner();if(!instance.sparkPilotAllowed||typeof target!=='string'||! /^[A-Za-z0-9_-]{1,128}$/.test(target)||target===uid||![uid+'_'+target,target+'_'+uid].includes(key))throw Error('invalid-conversation');return {uid,path:'private155/'+key}};
+ instance.listenPrivate155=(key,target,fn,err)=>{const {uid,path}=dmParts155(key,target),stops=[];try{for(const sender of [uid,target])stops.push(db.onValue(db.query(db.ref(database,path+'/'+sender+'/messages'),db.orderByChild('at'),db.limitToLast(30)),s=>{if(au.currentUser?.uid===uid&&instance.sparkPilotAllowed)fn(sender,s.val()||{})},err));}catch(e){stops.forEach(f=>f());throw e}return ()=>stops.forEach(f=>f())};
+ instance.sendPrivate155=async(key,target,text)=>{const {uid,path}=dmParts155(key,target);if(typeof text!=='string'||!text.trim()||text.length>240)throw Error('invalid-message');const r=db.ref(database,path+'/'+uid),id=db.push(db.child(r,'messages')).key;await db.update(r,{['messages/'+id]:{sender:uid,text:text.trim(),at:db.serverTimestamp()},last:{id,at:db.serverTimestamp()}});if(au.currentUser?.uid!==uid)throw Error('account-changed')};
+
+ // Friend racing: one room per host, expiring invitations, independent driver writes.
+ let serverOffset156=0;db.onValue(db.ref(database,'.info/serverTimeOffset'),s=>{serverOffset156=Number(s.val())||0});
+ instance.raceNow156=()=>Date.now()+serverOffset156;
+ const raceId156=v=>{if(typeof v!=='string'||! /^[A-Za-z0-9_-]{1,128}$/.test(v))throw Error('invalid-race-id');return v};
+ const raceRef156=(host,tail='')=>db.ref(database,'raceRooms156/'+raceId156(host)+(tail?'/'+tail:''));
+ const inviteRef156=(guest,host)=>db.ref(database,'raceInvites156/'+raceId156(guest)+'/'+raceId156(host));
+ const raceOwner156=()=>{const uid=owner();if(!instance.sparkPilotAllowed)throw Error('race-unavailable');return uid};
+ instance.createRace156=async(friends,track)=>{const uid=raceOwner156();if(!Array.isArray(friends)||friends.length<1||friends.length>2||![0,1].includes(track))throw Error('invalid-roster');const ids=friends.map(f=>raceId156(f.id));if(ids.includes(uid)||new Set(ids).size!==ids.length)throw Error('invalid-roster');for(const f of friends)raceId156(f.key);const round=db.push(db.ref(database,'raceRooms156')).key,meta={round,created:db.serverTimestamp(),a:ids[0],b:ids[1]||'',la:friends[0].key,lb:friends[1]?.key||'',track};const previous=(await db.get(raceRef156(uid))).val();if(previous?.meta&&previous.start){const roster=[uid,previous.meta.a,...(previous.meta.b?[previous.meta.b]:[])];if(roster.every(id=>previous.players?.[id]?.done===true)&&(previous.meta.b||previous.players?.[uid]?.npc?.done===true))await db.remove(raceRef156(uid))}await db.set(raceRef156(uid),{meta});try{const updates={};for(const id of ids)updates['raceInvites156/'+id+'/'+uid]={round,track,at:db.serverTimestamp(),status:'pending'};await db.update(db.ref(database),updates)}catch(e){if(au.currentUser?.uid===uid)await db.remove(raceRef156(uid)).catch(()=>{});throw e}if(owner()!==uid)throw Error('account-changed');return meta};
+ instance.listenRaceInvites156=(fn,err)=>{const uid=raceOwner156();return db.onValue(db.query(db.ref(database,'raceInvites156/'+uid),db.orderByChild('at'),db.limitToLast(20)),s=>{if(au.currentUser?.uid===uid)fn(s.val()||{})},err)};
+ instance.readRaceInvite156=async(guest,host)=>{raceOwner156();return (await db.get(inviteRef156(guest,host))).val()};
+ instance.respondRace156=async(host,v,status)=>{const uid=raceOwner156();if(!['accepted','declined'].includes(status))throw Error('invalid-response');await db.runTransaction(inviteRef156(uid,host),cur=>cur?.round===v.round&&cur.status==='pending'?{...cur,status}:undefined,{applyLocally:false}).then(r=>{if(!r.committed)throw Error('expired')})};
+ instance.readRace156=async host=>{raceOwner156();return (await db.get(raceRef156(host))).val()};
+ instance.listenRace156=(host,fn,err)=>{const uid=raceOwner156();return db.onValue(raceRef156(host),s=>{if(au.currentUser?.uid===uid)fn(s.val())},err)};
+ instance.startRace156=async(host,round)=>{if(raceOwner156()!==host)throw Error('host-only');await db.set(raceRef156(host,'start'),{round,at:db.serverTimestamp()})};
+ instance.cancelRace156=async host=>{if(raceOwner156()!==host)throw Error('host-only');await db.remove(raceRef156(host))};
+ instance.writeRace156=async(host,round,packet)=>{const uid=raceOwner156();await db.set(raceRef156(host,'players/'+uid),{...packet,round,at:db.serverTimestamp()})};
+
  return instance;
 }
