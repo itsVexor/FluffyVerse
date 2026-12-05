@@ -1,0 +1,3 @@
+// Cosmetic hugs only; no client or server economy mutation. RTDB rules enforce cooldown and authorisation.
+export function validHugTarget148(sender,target){return typeof sender==='string'&&typeof target==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(sender)&&/^[A-Za-z0-9_-]{1,128}$/.test(target)&&sender!==target}
+export function hugPayload148(current,nick,stamp){if(typeof nick!=='string'||!/^[A-Za-z0-9_]{3,18}$/.test(nick))return undefined;const count=current==null?0:current.count;if(!Number.isSafeInteger(count)||count<0||count>=1000000||(current!=null&&count===0))return undefined;return {nick,at:stamp,count:count+1}}

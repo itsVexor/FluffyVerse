@@ -1,0 +1,3 @@
+export const kinds151=['movies','looks'];
+export function slot151(uid,kind){if(typeof uid!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(uid)||!kinds151.includes(kind))throw Error('invalid-slot');return uid+'_'+kind}
+export function envelope151(uid,key,v){if(!v||slot151(uid,v.kind)!==key||typeof v.nick!=='string'||!/^[A-Za-z0-9_]{3,18}$/.test(v.nick)||typeof v.payload!=='string'||!v.payload.length||v.payload.length>12000)throw Error('invalid-creation');const p=JSON.parse(v.payload);if(!p||typeof p.id!=='string'||!p.id.length||p.id.length>80||typeof p.title!=='string'||p.title.length>40)throw Error('invalid-payload');return {owner:uid,kind:v.kind,nick:v.nick,payload:v.payload}}
