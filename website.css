@@ -18,16 +18,16 @@
 :focus-visible{outline:3px solid #fff0a6;outline-offset:3px} .hero-copy,.hero-art,.footerBrand118,.footerLinks118{min-width:0} .footerLinks118{flex-wrap:wrap} @media(max-width:480px){.hero-copy h1{overflow-wrap:anywhere}.footerLinks118 a{max-width:100%;overflow-wrap:anywhere}.headplay{white-space:nowrap}} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 /* Beta 122: preserve the game artwork and wooden frame; improve contrast and mobile navigation. */
-.hero.wood{background:linear-gradient(90deg,#201533ed 0%,#30204bbf 43%,#30204b33 100%),url('assets/hub.svg') center/cover no-repeat;background-clip:padding-box;box-shadow:0 12px 32px #21142c55,inset 0 0 36px #21142c55}
+.hero.wood{background:linear-gradient(90deg,#201533ed 0%,#30204bbf 43%,#30204b33 100%),url('assets/website/hub-static156.webp') center/cover no-repeat;background-clip:padding-box;box-shadow:0 12px 32px #21142c55,inset 0 0 36px #21142c55}
 .hero-art .art-label{background:#35234de6;border:1px solid #e8c78a88;border-radius:20px;padding:5px 13px;text-align:center;max-width:95%}.hero-copy .fine{color:#f5e8ff}.hero-copy .eyebrow{display:block;max-width:100%;overflow-wrap:anywhere}.sitehead nav a{padding:7px 3px}.sitehead nav a:hover{text-decoration:underline;text-underline-offset:5px}.galleryHint122{margin:14px 0 0;font-size:13px;color:#eddef8}.screens img{object-fit:contain;background:#2c2246}.screens button{display:flex;flex-direction:column}.screens span{margin-top:auto;width:100%;background:linear-gradient(#604078,#422650)}.galleryControls122{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin-top:8px}.galleryControls122 button{height:44px;border:1px solid #e8bde9;border-radius:10px;background:linear-gradient(#79539a,#4e3069);color:white;font-size:29px;line-height:1}.galleryControls122 p{font-size:14px;color:#fff0d4;overflow-wrap:anywhere}dialog img{max-height:calc(88dvh - 100px)}dialog .close{min-width:36px;min-height:36px;top:3px}.footerLinks118 a{min-height:44px}.languages button{min-height:36px;min-width:36px}.sitehead .headplay{min-height:40px}
-@media(max-width:800px){.hero.wood{background:linear-gradient(180deg,#201533ee 0%,#30204bbd 49%,#30204b55 100%),url('assets/hub.svg') center/cover no-repeat;background-clip:padding-box}.sitehead nav a{padding:6px 3px}.sitehead nav{gap:8px 15px}.hero .art-label{bottom:0}.hero-copy .fine{margin-bottom:4px}}
+@media(max-width:800px){.hero.wood{background:linear-gradient(180deg,#201533ee 0%,#30204bbd 49%,#30204b55 100%),url('assets/website/hub-static156.webp') center/cover no-repeat;background-clip:padding-box}.sitehead nav a{padding:6px 3px}.sitehead nav{gap:8px 15px}.hero .art-label{bottom:0}.hero-copy .fine{margin-bottom:4px}}
 @media(max-width:480px){.sitehead{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;padding:4px}.sitehead nav{grid-column:1/-1;order:3;gap:3px 11px}.sitehead .brand{gap:5px;font-size:14px}.sitehead .brand img{width:30px}.sitehead .languages{margin:0;gap:3px}.languages button{min-width:30px;padding:5px 4px}.sitehead .headplay{padding:6px 10px}.hero-copy .wordmark{height:135px}.hero-art{min-height:250px}.footerLinks118 a{flex:1 1 125px;justify-content:center;text-align:center}.galleryControls122 p{font-size:12px}.screens span{font-size:12px}}
 @media(max-width:340px){.sitehead{grid-template-columns:minmax(0,1fr) auto}.sitehead .headplay{grid-column:1/-1}.sitehead .languages{justify-self:end}.sitehead nav{grid-row:3}.hero-art{min-height:210px}}
 
 .footerLinks118 .tiktok123{border-color:#79dcd8;color:#f5ffff}
 
 /* Beta 154.1: original website around the already-tested game. */
-.playWebsite154{background:linear-gradient(180deg,#30234cbd,#30234ce8),url('assets/hub.svg') center/cover fixed}
+.playWebsite154{background:linear-gradient(180deg,#30234cbd,#30234ce8),url('assets/website/hub-static156.webp') center/cover fixed}
 .playPanel154{margin:14px 0 24px;padding:0;background:#302751;overflow:hidden;scroll-margin-top:8px}
 .playBar154{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:linear-gradient(110deg,#5a306d,#3a2456);border-bottom:1px solid #dcb0dd66;font-size:13px}
 .playBar154 strong{color:var(--gold);white-space:nowrap}.playBar154 small{color:#e5caed;font-weight:500;margin-left:5px}.playDot154{display:inline-block;width:8px;height:8px;border-radius:50%;background:#dfbf79;margin-right:8px}.playBar154>div{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}.playBar154 button{border:1px solid #e5b7f4;background:#51346e;color:#fff4ff;border-radius:8px;padding:5px 10px;font-weight:700}.playBar154 a:hover{text-decoration:underline}
@@ -36,3 +36,12 @@
 @media(orientation:landscape) and (max-height:600px){#gameFrame154{height:100dvh}.playPanel154{border-width:8px}.playBar154{padding:4px 8px}}
 
 .playPanel154[hidden]{display:none!important}
+
+/* Beta 156.1: static original artwork, no permanent rendering work on the website. */
+html{scroll-behavior:auto}
+body{background-attachment:scroll;background-size:max(100%,1100px) auto;background-repeat:repeat-y;background-position:center top}
+.playWebsite154{background:linear-gradient(180deg,#30234cbd,#30234ce8),url('assets/website/hub-static156.webp') center top/max(100%,1100px) auto repeat-y;background-attachment:scroll}
+.pet,.sparkfield i{animation:none!important;will-change:auto}
+.sparkfield i{opacity:.8}
+.pet,.cloudbase{filter:none}
+.button:hover{filter:none}
