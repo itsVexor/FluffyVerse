@@ -14,8 +14,9 @@ export function inventory154(state,id,claim=false){
  if(!validItem154(id)||!Array.isArray(state?.owned))throw Error('invalid-item');
  const owned=state.owned.includes(id),worn=[state,...(Array.isArray(state.teamPets)?state.teamPets:[])].some(p=>p?.[clothing154[id]]===id);
  if(claim){if(owned||worn)throw Error('already-owned');return {...state,owned:[...state.owned,id]};}
- if(!owned||worn)throw Error('not-transferable');
- return {...state,owned:state.owned.filter(v=>v!==id)};
+ if(!owned)throw Error('not-transferable');
+ const key=clothing154[id],strip=p=>p?.[key]===id?{...p,[key]:'none'}:p;
+ const next={...strip(state),owned:state.owned.filter(v=>v!==id)};if(Array.isArray(state.teamPets))next.teamPets=state.teamPets.map(strip);return next;
 }
 export function transfer154({actor,other,game,backup,parcel,item,wrap,nick,op,claim=false,stamp}){
  if(!validUid154(actor)||!validUid154(other)||actor===other)throw Error('invalid-target');
