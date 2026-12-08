@@ -22,3 +22,23 @@ body:has(.dashboard-mode) main{max-width:1280px;margin-top:27px}body:has(.dashbo
 
 /* RC7 P19 grouped navigation */
 .nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;align-items:start}.nav-group{background:#24172f9c;border:1px solid #ffffff24;border-radius:14px;padding:10px 12px}.nav-label{display:block;color:#e3b7ee;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin:0 0 8px}.nav-buttons{display:flex;flex-wrap:wrap;gap:6px}.nav-buttons button{font-size:12px;padding:7px 10px;flex:0 1 auto}.fv-totp-dialog::backdrop{background:#100a1bc0}@media(max-width:600px){.nav{grid-template-columns:1fr}}
+
+/* Staff Studio 2.0 — presentation only */
+body{background:radial-gradient(ellipse at 12% 0%,#332342 0,transparent 55%),#181522;color:#f8f2ff}
+header,body:has(.dashboard-mode) header{padding:16px max(22px,calc((100vw - 1400px)/2));background:#211b2c;border-bottom:1px solid #43354e}
+header img{width:78px}header strong{letter-spacing:-.3px}.stage{background:#e8c9fc;color:#482760}
+main,body:has(.dashboard-mode) main{max-width:1440px;margin:26px auto;padding:0 24px}
+#dashboard:not([hidden]){display:grid;grid-template-columns:244px minmax(0,1fr);gap:20px;align-items:start}
+.welcome{grid-column:1/-1;padding:0 0 16px;border-bottom:1px solid #42364e}.welcome h1{font-size:clamp(25px,3vw,34px);margin:7px 0}.welcome p{margin:0;color:#d4c3df;overflow-wrap:anywhere}
+#nav{display:flex;flex-direction:column;gap:14px;min-width:0;margin:0;padding:16px;background:#231d30;border:1px solid #443751;border-radius:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-color:#78618d #231d30}
+#nav .nav-group{background:none;border:0;padding:0;min-width:0}#nav .nav-label{color:#c6a9dc;margin:0 8px 5px;font-size:10px;letter-spacing:1.2px}
+#nav .nav-buttons{display:flex;flex-direction:column;gap:3px}#nav button{width:100%;text-align:left;background:transparent;color:#f3e8fa;box-shadow:none;border:1px solid transparent;border-radius:8px;font-size:13px;font-weight:600;line-height:1.35;padding:9px 10px;overflow-wrap:anywhere}#nav button:hover:not(:disabled){background:#3a2b48;filter:none}#nav button[aria-current=true]{background:#533b70;color:#fff;border-color:#9771b8;box-shadow:inset 3px 0 #e4b7ff}
+#content{min-width:0;min-height:360px;overflow-wrap:anywhere;border-radius:16px;box-shadow:0 12px 30px #100a1b40}
+#content:not(.dashboard-mode),.login{background:#fff8f4;border:1px solid #e8c8db;color:#4b2743;box-shadow:0 12px 30px #100a1b40}
+#content:not(.dashboard-mode) .entry{background:#fff;border-color:#e4cddd}#content:not(.dashboard-mode) .entry.event-hero{background:linear-gradient(120deg,#302047,#6b397d);color:#fff3ff;border-color:#ac78d3}#content.dashboard-mode{background:#201a2c;border:1px solid #453750}
+button{border-radius:9px;box-shadow:none}#content button:not(.danger):not(.quiet):not(.dash-btn):not(.dash-link){background:#f2d4a0;border-color:#dab47c;color:#492b3c}#content button.danger{background:#a92948;color:white;border-color:#ee6b86}#content input,#content textarea,#content select{max-width:100%}#content textarea{min-height:84px}
+#notice:not(:empty){max-width:none;text-align:left;border:1px solid #e4cc9b;margin:0 0 18px;padding:12px 16px}#notice.error:not(:empty){border-color:#f0a2b5}
+.dash-hero{border-radius:14px}.dash-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}.dash-tile,.dash-panel{border-radius:12px}.columns{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+@media(max-width:1000px){#dashboard:not([hidden]){grid-template-columns:205px minmax(0,1fr);gap:14px}#nav{padding:12px}#content{padding:18px}.dash-split{grid-template-columns:1fr}}
+@media(max-width:720px){main,body:has(.dashboard-mode) main{margin:16px auto;padding:0 12px}header,body:has(.dashboard-mode) header{padding:12px}#dashboard:not([hidden]){grid-template-columns:minmax(0,1fr);gap:12px}.welcome{grid-column:1}.welcome button{flex-shrink:0}#nav{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}#nav button{padding:8px;font-size:12px}#content{padding:14px;min-height:240px}.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){#nav{grid-template-columns:1fr}.dash-grid{grid-template-columns:1fr}}
