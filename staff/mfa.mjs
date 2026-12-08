@@ -26,7 +26,7 @@ export async function signInTotp(A,auth,fn,ask=askTotp){
 }
 export async function enrollTotp(A,user,ask=askTotp){
  const m=A.multiFactor(user);const secret=await A.TotpMultiFactorGenerator.generateSecret(await m.getSession());
- const a=await ask({title:'Konfiguracja 2FA / Set up 2FA',description:'Dodaj nowe konto FluffyVerse Stage w aplikacji uwierzytelniającej.',secret:secret.secretKey});
+ const a=await ask({title:'Konfiguracja 2FA / Set up 2FA',description:'Dodaj nowe konto FluffyVerse w aplikacji uwierzytelniającej.',secret:secret.secretKey});
  if(!a)return false;if(!/^[0-9]{6}$/.test(a.code))throw Error('staff-mfa-invalid');
- await m.enroll(A.TotpMultiFactorGenerator.assertionForEnrollment(secret,a.code),'FluffyVerse Stage');return true;
+ await m.enroll(A.TotpMultiFactorGenerator.assertionForEnrollment(secret,a.code),'FluffyVerse');return true;
 }
