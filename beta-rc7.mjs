@@ -1,7 +1,2 @@
-// A private, cosmetic Stage tester indicator; not a role or public badge.
-export function startBeta({session,lang,anchor,interval=30000}){
- const badge=document.createElement('span');badge.id='fvBetaRC7';badge.setAttribute('role','status');badge.style.cssText='display:none;padding:5px 10px;border-radius:14px;background:#643c86;color:#fff4ff;font:600 12px system-ui;border:1px solid #f8d7ff';let current=null,granted=false,expires=0,next=0,busy=false,epoch=0,stopped=false;
- function paint(){const a=anchor();if(a&&badge.parentNode!==a.parentNode)a.after(badge);const valid=granted&&current?.alive()&&performance.now()<expires&&!!a;badge.hidden=!valid;badge.style.display=valid?'inline-block':'none';badge.textContent=valid?(lang()==='pl'?'✦ Tester Beta':'✦ Beta Tester'):'';}
- async function tick(force=false){if(stopped)return;const s=session();if(!s||!current?.alive()||s.uid!==current.uid){epoch++;current=s;granted=false;expires=0;next=0;busy=false;}paint();if(!s||document.hidden||busy||(!force&&performance.now()<next))return;const run=epoch;busy=true;next=performance.now()+interval;try{const d=await s.request('/beta/current');if(run!==epoch||stopped||!s.alive())return;granted=d?.features?.testerBadge===true;expires=performance.now()+interval;}catch{if(run===epoch){granted=false;expires=0;}}finally{if(run===epoch&&!stopped){busy=false;paint();}}}
- const timer=setInterval(()=>tick(),1000),vis=()=>{if(!document.hidden)tick(true)};document.addEventListener('visibilitychange',vis);tick(true);return{stop(){stopped=true;epoch++;clearInterval(timer);document.removeEventListener('visibilitychange',vis);badge.remove();}};
-}
+// Production: test-only cosmetic badge remains exclusive to Stage.
+export function startBeta(){return {stop(){}};}
